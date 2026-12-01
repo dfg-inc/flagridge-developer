@@ -1,16 +1,16 @@
-# praxis-developer
+# flagridge-developer
 
-Independent Praxis Developer Skills plugin. Distribution: **`praxis-developer.zip`**.
+Independent Flagridge Developer Skills plugin. Distribution: **`flagridge-developer.zip`**.
 
 ## Clone / develop
 
 ```bash
-git clone https://github.com/dfg-inc/praxis-developer.git
-cd praxis-developer
+git clone https://github.com/dfg-inc/flagridge-developer.git
+cd flagridge-developer
 npm ci
-export PRAXIS_BA_ROOT=/path/to/praxis-ba
-export PRAXIS_ARCHITECT_ROOT=/path/to/praxis-architect
-export PRAXIS_DEVELOPER_ROOT=$PWD
+export FLAGRIDGE_BA_ROOT=/path/to/flagridge-ba
+export FLAGRIDGE_ARCHITECT_ROOT=/path/to/flagridge-architect
+export FLAGRIDGE_DEVELOPER_ROOT=$PWD
 npm run verify
 ```
 
@@ -18,7 +18,7 @@ Includes Developer governance + Git Delivery compatibility checks. CI uses publi
 
 ## Install
 
-[Releases](https://github.com/dfg-inc/praxis-developer/releases): `praxis-developer.zip` + `release-meta.json`.
+[Releases](https://github.com/dfg-inc/flagridge-developer/releases): `flagridge-developer.zip` + `release-meta.json`.
 
 ## Release
 

@@ -12,9 +12,9 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const ENV_BY_ID = {
-  ba: "PRAXIS_BA_ROOT",
-  architect: "PRAXIS_ARCHITECT_ROOT",
-  developer: "PRAXIS_DEVELOPER_ROOT",
+  ba: "FLAGRIDGE_BA_ROOT",
+  architect: "FLAGRIDGE_ARCHITECT_ROOT",
+  developer: "FLAGRIDGE_DEVELOPER_ROOT",
 };
 
 function hasUnsafeFileDeps(pkg) {

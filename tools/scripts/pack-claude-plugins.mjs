@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build Claude UI hosted plugin ZIPs (skills-only; shared MCP lives in Praxis Runtime .mcpb).
+ * Build Claude UI hosted plugin ZIPs (skills-only; shared MCP lives in Flagridge Runtime .mcpb).
  *
  *   node tools/scripts/pack-claude-plugins.mjs --version 0.1.0-alpha.31
  *
@@ -145,29 +145,29 @@ function collectZipEntries(dest) {
 function pluginReadme(plugin, version) {
   return `# ${plugin.title}
 
-Claude plugin for Praxis ${version}.
+Claude plugin for Flagridge ${version}.
 
 ## Install
 
-From the Praxis Marketplace (Claude Code, Claude Desktop Code, Cowork):
+From the Flagridge Marketplace (Claude Code, Claude Desktop Code, Cowork):
 
 \`\`\`
-claude plugin marketplace add dfg-inc/praxis-marketplace
-claude plugin install ${plugin.id}@praxis
+claude plugin marketplace add dfg-inc/flagridge-marketplace
+claude plugin install ${plugin.id}@flagridge
 \`\`\`
 
-(install \`praxis@praxis\` instead for all four roles). In the Claude UI: Customize -> Plugins -> Add marketplace -> \`dfg-inc/praxis-marketplace\`. The Praxis Runtime is installed with the plugin.
+(install \`flagridge@flagridge\` instead for all four roles). In the Claude UI: Customize -> Plugins -> Add marketplace -> \`dfg-inc/flagridge-marketplace\`. The Flagridge Runtime is installed with the plugin.
 
-This archive is an upload for Claude Desktop Chat, which has no plugin Runtime: install \`praxis-runtime.mcpb\` first, then upload this ZIP. The light ZIP carries a small hosted subset of the skills; the full ZIP (\`${plugin.id}-full.zip\` in a release) carries every skill and, for BA, the CLI under \`tools/\`.
+This archive is an upload for Claude Desktop Chat, which has no plugin Runtime: install \`flagridge-runtime.mcpb\` first, then upload this ZIP. The light ZIP carries a small hosted subset of the skills; the full ZIP (\`${plugin.id}-full.zip\` in a release) carries every skill and, for BA, the CLI under \`tools/\`.
 
 ## What it needs
 
-- the Praxis Runtime (one shared MCP server; it comes with the marketplace plugin, or as \`praxis-runtime.mcpb\` for Chat)
+- the Flagridge Runtime (one shared MCP server; it comes with the marketplace plugin, or as \`flagridge-runtime.mcpb\` for Chat)
 - access to the product repository
 
 Jira is not needed: local mode works without any account or token. Jira, Git hosting and similar integrations are optional and configured separately; never paste tokens into chat.
 
-Primary workflow: invoke a role skill and speak naturally. Tools come from the shared Praxis Runtime MCP, not from a per-plugin server. Where the repository or a local runtime is unavailable the tools return \`REPOSITORY_UNAVAILABLE\` or \`LOCAL_RUNTIME_UNAVAILABLE\` instead of pretending work ran.
+Primary workflow: invoke a role skill and speak naturally. Tools come from the shared Flagridge Runtime MCP, not from a per-plugin server. Where the repository or a local runtime is unavailable the tools return \`REPOSITORY_UNAVAILABLE\` or \`LOCAL_RUNTIME_UNAVAILABLE\` instead of pretending work ran.
 `;
 }
 
@@ -175,9 +175,9 @@ Primary workflow: invoke a role skill and speak naturally. Tools come from the s
 const FULL_EXTRA_DIRS = ["prompts", "rules", "templates"];
 
 /**
- * The plugin's session bootstrap ships as one self-contained .cjs: the source .mjs imports @praxis/plugin-sdk,
+ * The plugin's session bootstrap ships as one self-contained .cjs: the source .mjs imports @flagridge/plugin-sdk,
  * which an installed plugin does not have. Hosts that cannot execute it (Claude Desktop Chat) use the Runtime
- * tool praxis_session_start instead; this file is the CLI / Claude Code path.
+ * tool flagridge_session_start instead; this file is the CLI / Claude Code path.
  */
 function bundleSessionBootstrap(src, dest) {
   const entry = join(src, "tools", "session-bootstrap.mjs");
@@ -284,7 +284,7 @@ export async function packClaudePlugins(version) {
 
 /** Runs the bootstrap from the unpacked archive, outside the repository, so a missing dependency fails the build. */
 function smokeRunPackagedBootstrap(zipBuf, id) {
-  const dir = mkdtempSync(join(tmpdir(), "praxis-zip-smoke-"));
+  const dir = mkdtempSync(join(tmpdir(), "flagridge-zip-smoke-"));
   try {
     extractZip(zipBuf, join(dir, "plugin"));
     const script = join(dir, "plugin", "tools", "session-bootstrap.cjs");

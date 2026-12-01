@@ -1,11 +1,11 @@
 {
-  "contract": "praxis.workflow.state",
+  "contract": "flagridge.workflow.state",
   "version": "1.0.0",
   "workflowId": "WF-WI-VERIFY-REQUIREMENT-ONLY--001",
-  "projectId": "praxis-runtime",
+  "projectId": "flagridge-runtime",
   "workItem": {
     "id": "WI-VERIFY-REQUIREMENT-ONLY--001",
-    "projectId": "praxis-runtime",
+    "projectId": "flagridge-runtime",
     "title": "Verify requirement-only work and report test completeness honestly",
     "source": "repository",
     "status": "in_progress",
@@ -108,7 +108,7 @@
   "services": [],
   "handoffs": [
     {
-      "contract": "praxis.role.handoff",
+      "contract": "flagridge.role.handoff",
       "version": "1.0.0",
       "workflowId": "WF-WI-VERIFY-REQUIREMENT-ONLY--001",
       "workItemId": "WI-VERIFY-REQUIREMENT-ONLY--001",
@@ -152,7 +152,7 @@
       "fingerprint": "sha256:5afab95c8d0e67114d644abe2d2d7f27ebcd65a898023562fbe485b5455d435a"
     },
     {
-      "contract": "praxis.role.handoff",
+      "contract": "flagridge.role.handoff",
       "version": "1.0.0",
       "workflowId": "WF-WI-VERIFY-REQUIREMENT-ONLY--001",
       "workItemId": "WI-VERIFY-REQUIREMENT-ONLY--001",
@@ -217,13 +217,13 @@
   "implementationUnits": [
     {
       "id": "IMPL-QRO-001",
-      "serviceId": "praxis-runtime-mcp",
+      "serviceId": "flagridge-runtime-mcp",
       "requirementIds": [
         "REQ-QRO-001",
         "REQ-TCG-001"
       ],
       "path": "packages/mcp/src/story-engine.ts",
-      "summary": "praxis-core a2ede10: optional coverage storyId; requirementEvidence requires every acceptance criterion for requirement-only PASS (ac-not-verified). praxis-core 83d2953 + praxis-runtime bdf1b04: check-test-completeness guard (check:tests in verify), test:security wiring for 3 approval-broker script tests that npm test never ran, quality-ensure exclusion replaced by 5 visible justified skips, validate-plugins early-return fixed. praxis-runtime: runProjectChecks without Story, EVIDENCE_MISSING, removed unauthorized preview-time last-verification.json write. Tests: requirement-only-evidence.test.ts (8), requirement-only.test.ts (6), check-test-completeness.test.mjs (11); negative controls verified.",
+      "summary": "flagridge-core a2ede10: optional coverage storyId; requirementEvidence requires every acceptance criterion for requirement-only PASS (ac-not-verified). flagridge-core 83d2953 + flagridge-runtime bdf1b04: check-test-completeness guard (check:tests in verify), test:security wiring for 3 approval-broker script tests that npm test never ran, quality-ensure exclusion replaced by 5 visible justified skips, validate-plugins early-return fixed. flagridge-runtime: runProjectChecks without Story, EVIDENCE_MISSING, removed unauthorized preview-time last-verification.json write. Tests: requirement-only-evidence.test.ts (8), requirement-only.test.ts (6), check-test-completeness.test.mjs (11); negative controls verified.",
       "contractRef": "DEC-QRO-001",
       "stale": false
     }
@@ -236,7 +236,7 @@
     {
       "revision": 1,
       "stage": "draft",
-      "note": "Quality cannot verify a work item that has requirements but no User Story: verify-stories throws STORY_MISSING and the coverage schema requires a storyId, so requirement-only items can never reach a requirement verdict from executed evidence. Separately, test runs can look green while parts did not run: a workspace test script excludes a whole test file, a test returns early when a directory is missing, and --if-present silently skips workspaces without tests. verify-stories also writes .praxis/"
+      "note": "Quality cannot verify a work item that has requirements but no User Story: verify-stories throws STORY_MISSING and the coverage schema requires a storyId, so requirement-only items can never reach a requirement verdict from executed evidence. Separately, test runs can look green while parts did not run: a workspace test script excludes a whole test file, a test returns early when a directory is missing, and --if-present silently skips workspaces without tests. verify-stories also writes .flagridge/"
     },
     {
       "revision": 2,

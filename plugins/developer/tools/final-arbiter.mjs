@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Executable final arbiter for praxis-developer (WBS 5.13).
+ * Executable final arbiter for flagridge-developer (WBS 5.13).
  * Runs build/test/lint commands from the host repo and exits non-zero on failure.
  *
  * Usage:

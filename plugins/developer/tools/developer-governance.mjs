@@ -230,7 +230,7 @@ async function main() {
         ...raw,
         provider: flag("--provider") ?? raw.provider,
         baseUrl: flag("--base-url") ?? raw.baseUrl,
-        token: flag("--token") ?? raw.token ?? process.env.PRAXIS_GIT_TOKEN,
+        token: flag("--token") ?? raw.token ?? process.env.FLAGRIDGE_GIT_TOKEN,
         projectPath: flag("--project") ?? raw.projectPath,
         repo: flag("--repo") ? resolve(flag("--repo")) : raw.repo,
       }),

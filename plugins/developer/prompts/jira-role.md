@@ -1,4 +1,4 @@
-Работаем через Praxis Developer.
+Работаем через Flagridge Developer.
 
 Work Package:
 {{WP}}
@@ -6,6 +6,6 @@ Work Package:
 Repository:
 {{REPO}}
 
-Use `praxis developer … --json` and `praxis work-package show --wp {{WP}} --json`.
-If unsure: `praxis developer --help`.
+Use `flagridge developer … --json` and `flagridge work-package show --wp {{WP}} --json`.
+If unsure: `flagridge developer --help`.
 Reread Jira members. Drop superseded. Claim, plan, human plan approval, implement, tests, complete with `--confirm YES`.

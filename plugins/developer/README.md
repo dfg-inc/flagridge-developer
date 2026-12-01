@@ -1,10 +1,10 @@
-# praxis-developer
+# flagridge-developer
 
 Claude plugin for the Developer role.
 
-**Install:** Claude → Customize → Plugins → Add marketplace → `dfg-inc/praxis-marketplace` → choose this plugin (or **Praxis** for the full set); the Runtime is installed with it. Terminal: `/plugin install praxis-developer --marketplace dfg-inc/praxis-marketplace`. Claude Desktop **Chat** has no plugin Runtime: install the separate `praxis-runtime.mcpb`, then upload `claude-plugins/praxis-developer.zip`.. Requires repository access. Use shared Runtime MCP tools (`praxis_developer_status`, `praxis_developer_claim`, …), not the CLI.
+**Install:** Claude → Customize → Plugins → Add marketplace → `dfg-inc/flagridge-marketplace` → choose this plugin (or **Flagridge** for the full set); the Runtime is installed with it. Terminal: `/plugin install flagridge-developer --marketplace dfg-inc/flagridge-marketplace`. Claude Desktop **Chat** has no plugin Runtime: install the separate `flagridge-runtime.mcpb`, then upload `claude-plugins/flagridge-developer.zip`.. Requires repository access. Use shared Runtime MCP tools (`flagridge_developer_status`, `flagridge_developer_claim`, …), not the CLI.
 
-**Claude Code / CI:** `praxis developer --help` or `make developer`.
+**Claude Code / CI:** `flagridge developer --help` or `make developer`.
 
 ## Agents
 

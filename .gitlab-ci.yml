@@ -1,5 +1,5 @@
-# praxis-developer — GitLab CI
-# Required: job-token allowlist on praxis-ba and praxis-architect for this project.
+# flagridge-developer — GitLab CI
+# Required: job-token allowlist on flagridge-ba and flagridge-architect for this project.
 # Tag pipeline (v$package.json.version): pack ZIP → Generic Package Registry → GitLab Release.
 stages:
   - verify
@@ -22,9 +22,9 @@ default:
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
-  PRAXIS_DEVELOPER_ROOT: "$CI_PROJECT_DIR"
-  PRAXIS_BA_ROOT: "$CI_PROJECT_DIR/../praxis-ba"
-  PRAXIS_ARCHITECT_ROOT: "$CI_PROJECT_DIR/../praxis-architect"
+  FLAGRIDGE_DEVELOPER_ROOT: "$CI_PROJECT_DIR"
+  FLAGRIDGE_BA_ROOT: "$CI_PROJECT_DIR/../flagridge-ba"
+  FLAGRIDGE_ARCHITECT_ROOT: "$CI_PROJECT_DIR/../flagridge-architect"
 
 validate:
   stage: verify
@@ -54,8 +54,8 @@ governance:
         fi
         (cd "$dir" && npm run build)
       }
-      ensure_sibling praxis-ba "$PRAXIS_BA_ROOT"
-      ensure_sibling praxis-architect "$PRAXIS_ARCHITECT_ROOT"
+      ensure_sibling flagridge-ba "$FLAGRIDGE_BA_ROOT"
+      ensure_sibling flagridge-architect "$FLAGRIDGE_ARCHITECT_ROOT"
     - npm run accept:developer-governance
 
 pack_zip:
@@ -68,8 +68,8 @@ pack_zip:
     - |
       python3 - <<'PY'
       import hashlib, json, pathlib
-      paths = list(pathlib.Path("dist/claude-plugins").rglob("praxis-developer.zip"))
-      assert paths, "praxis-developer.zip missing"
+      paths = list(pathlib.Path("dist/claude-plugins").rglob("flagridge-developer.zip"))
+      assert paths, "flagridge-developer.zip missing"
       rows = [{"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in paths]
       pathlib.Path("dist/zip-checksums.json").write_text(json.dumps(rows, indent=2) + "\n")
       print(rows)
@@ -79,7 +79,7 @@ pack_zip:
       - dist/claude-plugins/
       - dist/zip-checksums.json
     expire_in: 30 days
-    name: "praxis-developer-zip-$CI_COMMIT_SHORT_SHA"
+    name: "flagridge-developer-zip-$CI_COMMIT_SHORT_SHA"
 
 publish_release:
   stage: release
@@ -89,9 +89,9 @@ publish_release:
   rules:
     - if: $CI_COMMIT_TAG
   variables:
-    PRAXIS_RELEASE_ARTIFACT_NAME: praxis-developer.zip
-    PRAXIS_RELEASE_SEARCH_ROOT: dist/claude-plugins
-    PRAXIS_RELEASE_PACKAGE_NAME: praxis-developer
-    PRAXIS_RELEASE_KIND: zip
+    FLAGRIDGE_RELEASE_ARTIFACT_NAME: flagridge-developer.zip
+    FLAGRIDGE_RELEASE_SEARCH_ROOT: dist/claude-plugins
+    FLAGRIDGE_RELEASE_PACKAGE_NAME: flagridge-developer
+    FLAGRIDGE_RELEASE_KIND: zip
   script:
     - node tools/scripts/publish-gitlab-release.mjs

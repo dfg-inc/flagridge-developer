@@ -36,7 +36,7 @@ Developer-side intake gate for `architect.developer.handoff`. Make applicable de
 
    Non-zero exit / `status: returned` → **stop**; return blockers to Architect. Do not invent fields.
 
-   Also validate with `ArchitectToDeveloperHandoffSchema` from `@praxis/contracts`:
+   Also validate with `ArchitectToDeveloperHandoffSchema` from `@flagridge/contracts`:
    - `contract: "architect.developer.handoff"`
    - `workPackageId`, `designPackagePath`, `contextSlicePath`
    - `decisionIds[]`, `features[]` with `readyForDev`  

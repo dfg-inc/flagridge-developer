@@ -24,7 +24,7 @@ Author the merge-request description so a reviewer (and Quality) can validate **
 
 ## Handoff schema
 
-Emit JSON conforming to `DeveloperToQualityHandoffSchema` (`@praxis/contracts`):
+Emit JSON conforming to `DeveloperToQualityHandoffSchema` (`@flagridge/contracts`):
 
 ```json
 {

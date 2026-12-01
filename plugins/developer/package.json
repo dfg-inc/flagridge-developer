@@ -1,8 +1,8 @@
 {
-  "name": "@praxis/developer",
+  "name": "@flagridge/developer",
   "version": "0.1.0-alpha.49.3",
   "private": true,
-  "description": "praxis-developer Claude Code plugin",
+  "description": "flagridge-developer Claude Code plugin",
   "license": "Apache-2.0",
   "scripts": {
     "accept-work-package": "node ./tools/accept-work-package.mjs",
@@ -14,7 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@praxis/plugin-sdk": "file:../../vendor/praxis-plugin-sdk-0.1.0-alpha.49.3.tgz"
+    "@flagridge/plugin-sdk": "file:../../vendor/flagridge-plugin-sdk-0.1.0-alpha.49.3.tgz"
   },
   "devDependencies": {
     "vitest": "^3.2.4"

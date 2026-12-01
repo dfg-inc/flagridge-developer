@@ -1,4 +1,4 @@
-name: Praxis Developer Release
+name: Flagridge Developer Release
 
 on:
   push:
@@ -29,14 +29,14 @@ jobs:
       - run: npm run accept:claude-plugins
       - name: Write release-meta.json
         env:
-          PRAXIS_RELEASE_ARTIFACT_NAME: praxis-developer.zip
-          PRAXIS_RELEASE_SEARCH_ROOT: dist/claude-plugins
-          PRAXIS_RELEASE_PACKAGE_NAME: praxis-developer
-          PRAXIS_RELEASE_KIND: zip
+          FLAGRIDGE_RELEASE_ARTIFACT_NAME: flagridge-developer.zip
+          FLAGRIDGE_RELEASE_SEARCH_ROOT: dist/claude-plugins
+          FLAGRIDGE_RELEASE_PACKAGE_NAME: flagridge-developer
+          FLAGRIDGE_RELEASE_KIND: zip
         run: node tools/scripts/write-release-meta.mjs
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/claude-plugins/**/praxis-developer.zip
+            dist/claude-plugins/**/flagridge-developer.zip
             dist/release-meta.json
           generate_release_notes: true

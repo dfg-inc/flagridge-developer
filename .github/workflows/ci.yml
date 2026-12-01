@@ -1,4 +1,4 @@
-name: Praxis Developer CI
+name: Flagridge Developer CI
 
 on:
   push:
@@ -29,17 +29,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout praxis-ba
+      - name: Checkout flagridge-ba
         uses: actions/checkout@v4
         with:
-          repository: dfg-inc/praxis-ba
-          path: siblings/praxis-ba
+          repository: dfg-inc/flagridge-ba
+          path: siblings/flagridge-ba
           ref: master
-      - name: Checkout praxis-architect
+      - name: Checkout flagridge-architect
         uses: actions/checkout@v4
         with:
-          repository: dfg-inc/praxis-architect
-          path: siblings/praxis-architect
+          repository: dfg-inc/flagridge-architect
+          path: siblings/flagridge-architect
           ref: master
       - uses: actions/setup-node@v4
         with:
@@ -49,13 +49,13 @@ jobs:
       - name: Prepare siblings
         run: |
           set -euo pipefail
-          (cd siblings/praxis-ba && npm ci && npm run build)
-          (cd siblings/praxis-architect && npm ci && npm run build)
+          (cd siblings/flagridge-ba && npm ci && npm run build)
+          (cd siblings/flagridge-architect && npm ci && npm run build)
       - name: Developer governance
         env:
-          PRAXIS_DEVELOPER_ROOT: ${{ github.workspace }}
-          PRAXIS_BA_ROOT: ${{ github.workspace }}/siblings/praxis-ba
-          PRAXIS_ARCHITECT_ROOT: ${{ github.workspace }}/siblings/praxis-architect
+          FLAGRIDGE_DEVELOPER_ROOT: ${{ github.workspace }}
+          FLAGRIDGE_BA_ROOT: ${{ github.workspace }}/siblings/flagridge-ba
+          FLAGRIDGE_ARCHITECT_ROOT: ${{ github.workspace }}/siblings/flagridge-architect
         run: npm run accept:developer-governance
 
   pack_zip:
@@ -75,15 +75,15 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib
-          paths = list(pathlib.Path("dist/claude-plugins").rglob("praxis-developer.zip"))
-          assert paths, "praxis-developer.zip missing"
+          paths = list(pathlib.Path("dist/claude-plugins").rglob("flagridge-developer.zip"))
+          assert paths, "flagridge-developer.zip missing"
           rows = [{"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in paths]
           pathlib.Path("dist/zip-checksums.json").write_text(json.dumps(rows, indent=2) + "\n")
           print(rows)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: praxis-developer-zip
+          name: flagridge-developer-zip
           path: |
             dist/claude-plugins/
             dist/zip-checksums.json

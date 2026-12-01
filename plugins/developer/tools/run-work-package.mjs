@@ -427,7 +427,7 @@ const qualityHandoff = {
   ),
 };
 
-// Schema validation when @praxis/contracts is resolvable (monorepo);
+// Schema validation when @flagridge/contracts is resolvable (monorepo);
 // otherwise structural checks that packaged plugins can run alone.
 async function validateQualityHandoff(data) {
   for (const k of ["build", "tests", "lint", "packageCriteria"]) {
@@ -445,7 +445,7 @@ async function validateQualityHandoff(data) {
   }
 
   try {
-    const mod = await import("@praxis/contracts");
+    const mod = await import("@flagridge/contracts");
     mod.parseContract(mod.DeveloperToQualityHandoffSchema, data);
   } catch {
     /* optional — structural checks above already ran */

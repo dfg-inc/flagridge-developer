@@ -154,7 +154,7 @@ export function snapshotFiles(root) {
 
 /** 5.3A — project notes: advisory, never binding. */
 export function locateProjectNotes({ repoRoot }) {
-  const roots = ["notes", "docs/notes", ".praxis/notes", "engineering-notes"];
+  const roots = ["notes", "docs/notes", ".flagridge/notes", "engineering-notes"];
   const notes = [];
   for (const r of roots) {
     const dir = join(repoRoot, r);
@@ -210,8 +210,8 @@ export function recordWebResearch({
  * Without provider + allowLive, returns pending (not a fake result).
  */
 export async function executeWebResearch(input = {}) {
-  const provider = input.provider ?? process.env.PRAXIS_WEB_SEARCH_PROVIDER ?? "none";
-  const allowLive = input.allowLive === true || process.env.PRAXIS_ALLOW_LIVE_WEB === "1";
+  const provider = input.provider ?? process.env.FLAGRIDGE_WEB_SEARCH_PROVIDER ?? "none";
+  const allowLive = input.allowLive === true || process.env.FLAGRIDGE_ALLOW_LIVE_WEB === "1";
   const timeoutMs = Number(input.timeoutMs ?? 8000);
   if (!allowLive || provider === "none") {
     return recordWebResearch({
@@ -220,7 +220,7 @@ export async function executeWebResearch(input = {}) {
       error:
         provider === "none"
           ? "no web search provider configured; live execution pending"
-          : "live web not enabled (PRAXIS_ALLOW_LIVE_WEB)",
+          : "live web not enabled (FLAGRIDGE_ALLOW_LIVE_WEB)",
     });
   }
   const url = input.url;

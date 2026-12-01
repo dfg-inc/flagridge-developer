@@ -4,7 +4,7 @@ import {
   bootstrapSession,
   formatSessionBootstrap,
   parseSessionBootstrapArgs,
-} from "@praxis/plugin-sdk";
+} from "@flagridge/plugin-sdk";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +27,7 @@ const boot = bootstrapSession({
   repoRoot: parsed.repoRoot,
   role: "developer",
   stage: parsed.stage ?? "implement",
-  pluginName: "praxis-developer",
+  pluginName: "flagridge-developer",
   pluginVersion: String(pkg.version ?? "0.0.0"),
   latestVersion: parsed.latest,
 });
