@@ -9,6 +9,7 @@ export const PLUGINS = [
     requiredSkills: [
       "implement-work-package",
       "resume-work-package",
+      "resume-work",
       "developer-status",
       "git-status",
       "connect-git",
